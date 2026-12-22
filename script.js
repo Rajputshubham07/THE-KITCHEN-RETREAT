@@ -360,10 +360,10 @@ $('plate').ontouchend = e => {
 };
 
 function fit() {
-  let w = document.documentElement.clientWidth, z = w / 1470;
-  $('stage').style.transform = `scale(${z})`;
+  let w = document.documentElement.clientWidth, z = Math.min(w / 1470, 1.22);
+  $('stage').style.transform = `translateX(-50%) scale(${z})`;
   $('home').style.height = w > 800 ? 806 * z + 'px' : 'auto';
-  $('home').style.setProperty('--m', w / 770);
+  $('home').style.setProperty('--m', Math.min(w / 770, .64));
 }
 addEventListener('resize', fit);
 fit();
@@ -741,6 +741,17 @@ function book(j) {
   if (j === -1) b.classList.add('shut');
   if (j === maxPage) b.classList.add('back');
 
+  bookIdx = j;
+  ch = Math.max(0, Math.min(CATS.length - 1, j));
+  shut = (j === -1 || j === maxPage) ? 1 : 0;
+  tabs();
+
+  if (matchMedia('(max-width:700px)').matches) {
+    sides(leftOf(bookIdx), rightOf(bookIdx));
+    busy = 0;
+    return;
+  }
+
   if (fwd) sides(leftOf(old), rightOf(j));
   else sides(leftOf(j), rightOf(old));
 
@@ -749,11 +760,6 @@ function book(j) {
   f.style.cssText = fwd ? 'left:50%;transform-origin:left' : 'left:0;transform-origin:right';
   f.innerHTML = `<div class="side">${fwd ? rightOf(old) : leftOf(old)}</div><div class="side">${fwd ? leftOf(j) : rightOf(j)}</div>`;
   b.append(f);
-
-  bookIdx = j;
-  ch = Math.max(0, Math.min(CATS.length - 1, j));
-  shut = (j === -1 || j === maxPage) ? 1 : 0;
-  tabs();
 
   f.offsetWidth;
   f.style.transform = `rotateY(${fwd ? -180 : 180}deg)`;
