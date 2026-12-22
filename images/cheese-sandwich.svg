@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" ><defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#3c1322"/><stop offset="100%" stop-color="#18070d"/></radialGradient>
+  <radialGradient id="plt" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#fffdf9"/><stop offset="85%" stop-color="#ede2d8"/><stop offset="100%" stop-color="#cbb8aa"/></radialGradient>
+  <radialGradient id="gld" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe57f"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
+  <radialGradient id="grv" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ff7a2f"/><stop offset="65%" stop-color="#c2410c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="208" r="154" fill="url(#plt)" filter="url(#sh)"/>
+  <g filter="url(#sh)">
+    <polygon points="88,266 308,266 198,108" fill="#d97706" stroke="#92400e" stroke-width="5"/>
+    <path d="M104 252c28-14 60 12 96-6 36-18 68 12 92 6l-92-122z" fill="#fde047"/>
+    <path d="M140 250c8 26 26 24 32 0M210 248c10 28 28 26 34 0" fill="#facc15"/>
+    <polygon points="96,228 300,228 198,84" fill="#f59e0b" stroke="#78350f" stroke-width="5"/>
+    <line x1="145" y1="188" x2="252" y2="188" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+    <line x1="165" y1="156" x2="230" y2="156" stroke="#78350f" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  </g></svg>

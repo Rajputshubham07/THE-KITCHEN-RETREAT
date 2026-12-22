@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Kitchen Retreat — Hotel • Restaurant • Banquet | Lucknow</title>
+<meta name="description" content="The Kitchen Retreat in Jankipuram, Lucknow — Pure vegetarian restaurant, Indian aroma curries, Indo-Chinese, burgers, pizzas, fresh breads, thick shakes and cold beverages.">
+<link rel="icon" type="image/jpeg" href="images/kitchen-retreat-logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Primary navigation">
+  <a class="a l" href="#home">
+    <img src="images/kitchen-retreat-logo.jpg" alt="" width="34" height="34" class="nav-logo">
+    <span>The Kitchen Retreat</span>
+  </a>
+  <a href="#home">Home</a>
+  <a href="#menu-book">Book</a>
+  <a href="#kitchen">Kitchen</a>
+  <a href="#coolers">Coolers</a>
+  <a href="#offers">Offers</a>
+  <a href="#book">Book a table</a>
+  <button type="button" id="track">Track order</button>
+  <button type="button" class="y" id="my-table-btn">My table <b id="n">0</b></button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="stage" id="stage">
+    <div class="info" id="info"></div>
+    <div class="plate">
+      <div id="plate">
+        <div class="disc" id="disc">
+          <svg id="ring" viewBox="0 0 966 966" aria-hidden="true">
+            <path id="c" fill="none" d="M483 40a443 443 0 1 1-1 0"/>
+            <circle cx="483" cy="483" r="410" fill="none" stroke="#a5003922" stroke-dasharray="6 6"/>
+            <text font-family="Anton" font-size="34" letter-spacing="8" fill="#a5003926">
+              <textPath href="#c" textLength="2770">THE KITCHEN RETREAT · STAY · DINE · CELEBRATE · THE KITCHEN RETREAT · </textPath>
+            </text>
+          </svg>
+        </div>
+        <div id="dishes"></div>
+        <button type="button" class="y" id="top" style="position:absolute;left:998px;top:517px;z-index:2">✚ ADD-ONS</button>
+        <div id="tags"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tapes" aria-hidden="true">
+    <div class="m tilt a" data-m="Pure Veg Kitchen ✦ Paneer Butter Masala ✦ Cold Coffee &amp; Shakes ✦ Fresh Tandoor Naan ✦ Indo-Chinese Wok ✦ Royal Thalis ✦ "></div>
+    <div class="m alt a" data-m="The Kitchen Retreat • Hotel • Restaurant • Banquet • Stay • Dine • Celebrate • "></div>
+  </div>
+
+  <section class="tbl" id="menu" aria-labelledby="menu-heading">
+    <div class="pl" id="pl"></div>
+    <div class="mid">
+      <b style="color:#96243f;letter-spacing:4px;font-size:11px">— THE COMPLETE MENU</b>
+      <h2 id="menu-heading">Set your <span>own</span><span>table</span></h2>
+      <search>
+        <input id="q" type="search" placeholder="Search paneer, burger, momos, dosa, cold coffee..." aria-label="Search dishes">
+      </search>
+      <div class="row tabs" id="cats" role="tablist" aria-label="Menu categories"></div>
+      <div id="list"></div>
+    </div>
+    <aside class="tk" aria-label="Your order table">
+      <div id="cart"></div>
+    </aside>
+  </section>
+
+  <div class="sc" id="quick" aria-label="Quick dish strip"></div>
+
+  <div class="ban" id="kitchen">
+    <div class="vid" aria-hidden="true"></div>
+    <div class="tx">
+      <b style="color:var(--y);letter-spacing:4px">— HOTEL · RESTAURANT · BANQUET</b>
+      <h2>Rich spices, fresh flame,<br><b>honest</b> <span style="color:#fff">hospitality</span></h2>
+      <p>From morning masala chai and crispy dosas to rich Lucknowi paneer gravies, sizzling Indo-Chinese wok bowls, and warm tandoor breads — every plate at The Kitchen Retreat is cooked fresh to order.</p>
+      <a href="#menu">Explore full menu →</a>
+      <p><b style="color:var(--y)">100%</b> &nbsp;FRESHLY PREPARED · STAY · DINE · CELEBRATE</p>
+    </div>
+  </div>
+
+  <section class="combo" aria-label="Featured thalis and combos">
+    <div class="cards" id="combos"></div>
+  </section>
+
+  <section aria-labelledby="dining-heading">
+    <h2 id="dining-heading">Dining at Kitchen Retreat</h2>
+    <p style="text-align:center">A warm, vibrant multi-cuisine space in Jankipuram: royal thalis for the family, burgers &amp; pizzas for friends, and banquet halls for celebrations.</p>
+    <div class="acc" id="acc"></div>
+  </section>
+
+  <section class="book-sec" id="menu-book" aria-labelledby="book-heading">
+    <p class="book-eyebrow">THE MENU</p>
+    <h2 id="book-heading">Open the <b>book</b></h2>
+    <div class="book" id="bk"></div>
+    <div class="row tabs" id="ch" style="justify-content:center"></div>
+  </section>
+
+  <section id="book" aria-label="Reserve a table">
+    <p style="text-align:center">
+      <button type="button" id="banquet-info-btn" style="background:var(--r);color:#fff">Banquet &amp; Birthday Bookings</button>
+    </p>
+    <form class="res" id="rf">
+      <div class="pic" id="pic">
+        <div>
+          <small>STAY · DINE · CELEBRATE</small>
+          <h3>Table &amp; Banquet Reservations</h3>
+        </div>
+      </div>
+      <div class="fm">
+        <h3>Book a <b>table.</b></h3>
+        <small>Date</small>
+        <div class="chips" id="dates"></div>
+        <small>Time</small>
+        <div class="chips" id="times"></div>
+        <div class="two">
+          <div class="step">
+            <button type="button" id="guest-less" aria-label="Fewer guests">−</button>
+            <b id="g">2 guests</b>
+            <button type="button" id="guest-more" aria-label="More guests">+</button>
+          </div>
+          <select aria-label="Occasion">
+            <option>Family Dining</option>
+            <option>Birthday Party</option>
+            <option>Anniversary</option>
+            <option>Banquet Event</option>
+          </select>
+          <input required placeholder="Your name" autocomplete="name" aria-label="Name">
+          <input required type="tel" inputmode="numeric" pattern="[0-9]{10}" autocomplete="tel-national" placeholder="10-digit mobile" aria-label="Phone">
+        </div>
+        <p class="row">
+          <label><input type="checkbox"> Pre-order my current table (<span id="pre">0</span> items)</label>
+        </p>
+        <div class="row" style="justify-content:space-between">
+          <span id="ok">Pick a date &amp; time</span>
+          <button type="submit" class="y">Reserve table →</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <div class="m tilt a" id="coolers" data-m="Cold Coffee ✦ Cold Coffee with Ice Cream ✦ Vanilla Shake ✦ Strawberry Shake ✦ Chocolate Shake ✦ Lassi ✦ Cold Drinks ✦ " aria-hidden="true"></div>
+
+  <section class="ser" id="ser" aria-label="Beverages and shakes showcase">
+    <div class="a big" id="big">Chilled &amp;<span id="big2">refreshing.</span></div>
+    <div id="del"></div>
+  </section>
+
+  <section id="offers" aria-label="Special deals">
+    <p style="max-width:860px;margin:0 auto 12px;display:flex;justify-content:space-between">
+      <b>— DEALS AT THE KITCHEN RETREAT</b>
+      <b id="cnt"></b>
+    </p>
+    <div class="offer" id="off"></div>
+    <p class="row tabs">
+      <button type="button" id="offer-prev" aria-label="Previous offer">←</button>
+      <button type="button" id="offer-next" aria-label="Next offer">→</button>
+    </p>
+  </section>
+
+  <div class="m a" style="font-size:40px" data-m="Where comfort meets celebration. ✦ " aria-hidden="true"></div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+</main>
+
+<footer>
+  <div class="cards">
+    <div>
+      <h3>The Kitchen Retreat</h3>
+      <p>Hotel • Restaurant • Banquet. Fresh North Indian curries, Indo-Chinese wok classics, burgers, pizzas, dosas, breads, desserts &amp; chilled beverages.</p>
+    </div>
+    <div>
+      <b>Visit Us</b>
+      <p>E 2/678, Sector F, Sahara States Road<br>Near Pocket B, Jankipuram, Lucknow, UP 226021<br>Open Daily · Dine-in · Takeaway · Banquet</p>
+    </div>
+    <div>
+      <b>Call &amp; Order</b>
+      <p><a href="tel:+918808244816">+91 88082 44816</a><br><a href="tel:+919140647633">+91 91406 47633</a><br><a href="tel:+917849892371">+91 78498 92371</a></p>
+    </div>
+    <form id="jf">
+      <b>Get updates &amp; banquet offers</b>
+      <p class="row">
+        <input required placeholder="Mobile or email" aria-label="Mobile or email">
+        <button type="submit" class="y">Join</button>
+      </p>
+    </form>
+  </div>
+  <div class="a ghost">The Kitchen Retreat</div>
+  <small>© 2026 The Kitchen Retreat, Jankipuram, Lucknow. All rights reserved.</small>
+</footer>
+
+<dialog id="dg" closedby="any"></dialog>
+<dialog id="table-drawer" class="drawer" closedby="any" aria-label="My Table Order Summary"></dialog>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" ><defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="#3c1322"/><stop offset="100%" stop-color="#18070d"/></radialGradient>
+  <radialGradient id="plt" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#fffdf9"/><stop offset="85%" stop-color="#ede2d8"/><stop offset="100%" stop-color="#cbb8aa"/></radialGradient>
+  <radialGradient id="gld" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe57f"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
+  <radialGradient id="grv" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#ff7a2f"/><stop offset="65%" stop-color="#c2410c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="340" rx="135" ry="22" fill="#000" opacity=".45"/>
+  <g filter="url(#sh)">
+    <path d="M92 142c0-56 48-88 108-88s108 32 108 88z" fill="#d97706"/>
+    <path d="M98 136c8-40 46-68 102-68s94 28 102 68z" fill="#f59e0b"/>
+    <ellipse cx="160" cy="94" rx="5" ry="3" fill="#fef3c7"/><ellipse cx="205" cy="84" rx="5" ry="3" fill="#fef3c7"/><ellipse cx="245" cy="100" rx="5" ry="3" fill="#fef3c7"/>
+    <path d="M84 150c20-10 40 8 60-2s40 10 56-2 40 10 56-2 40 8 60-2v16H84z" fill="#22c55e"/>
+    <polygon points="94,164 306,164 275,186 200,170 125,186" fill="#facc15"/>
+    <rect x="88" y="176" width="224" height="36" rx="16" fill="#7c2d12"/>
+    <rect x="104" y="212" width="192" height="16" rx="8" fill="#fbbf24"/>
+    <polygon points="94,228 306,228 280,250 200,234 120,250" fill="#facc15"/>
+    <rect x="88" y="240" width="224" height="36" rx="16" fill="#92400e"/>
+    <path d="M94 278h212l-10 34c-4 12-18 18-36 18H140c-18 0-32-6-36-18z" fill="#d97706"/>
+  </g></svg>
