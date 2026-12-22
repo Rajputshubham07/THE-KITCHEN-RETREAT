@@ -164,6 +164,16 @@ small{display:block;opacity:.7}
 .leaf>div{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
 .leaf>div+div{transform:rotateY(180deg)}
 
+#ch{max-width:860px;margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:nowrap}
+.ch-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;flex:1;min-width:0}
+.ch-pills button{background:#fff;color:#24151a;border:0;border-radius:999px;padding:8px 15px;font:700 10.5px Poppins,sans-serif;letter-spacing:.7px;text-transform:uppercase;box-shadow:0 3px 10px rgba(28,8,14,.06);transition:transform .16s,background .2s}
+.ch-pills button:hover{transform:translateY(-1px)}
+.ch-pills button.on{background:#96243f;color:#fff;box-shadow:0 6px 16px rgba(150,36,63,.25)}
+.ch-nav{width:46px;height:46px;padding:0;border-radius:50%;border:0;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:18px;transition:transform .16s}
+.ch-nav:hover{transform:scale(1.06)}
+.ch-nav.prev{background:#fff;color:#1c0c11;box-shadow:0 8px 20px rgba(28,8,14,.12)}
+.ch-nav.next{background:#96243f;color:#fff;box-shadow:0 8px 20px rgba(150,36,63,.3)}
+
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .tabs .on{background:var(--r);color:#fff}
 
@@ -260,9 +270,11 @@ dialog.drawer::backdrop{background:rgba(24,8,14,.38);backdrop-filter:blur(8px);-
   .book .front-cov,.book .back-cov{min-height:470px}
   .book .page{height:auto;max-height:440px;padding:20px 18px 16px;box-shadow:none}
   .leaf{display:none}
-  #ch{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;padding-bottom:6px;scrollbar-width:none}
-  #ch::-webkit-scrollbar{display:none}
-  #ch button{flex:none;white-space:nowrap}
+  #ch{gap:10px;margin-top:16px}
+  .ch-nav{width:38px;height:38px;font-size:15px}
+  .ch-pills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 6px;scrollbar-width:none}
+  .ch-pills::-webkit-scrollbar{display:none}
+  .ch-pills button{flex:none;white-space:nowrap;padding:7px 12px;font-size:10px}
 }
 
 @media(max-width:520px){

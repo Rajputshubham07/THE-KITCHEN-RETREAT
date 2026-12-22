@@ -716,10 +716,11 @@ const pg = c => {
 
 function sides(l, r) { $('bk').innerHTML = `<div class="side l">${l}</div><div class="side r">${r}</div>`; }
 function tabs() {
-  $('ch').innerHTML = `<button type="button" onclick="book(bookIdx-1)">← Back</button>`
-    + CATS.map((c, k) => `<button type="button" class="${!shut && bookIdx === k ? 'on' : ''}" onclick="book(${k})">${c.name}</button>`).join('')
-    + `<button type="button" class="${!shut && bookIdx === CATS.length ? 'on' : ''}" onclick="book(${CATS.length})">Chef's Tasting</button>`
-    + `<button type="button" onclick="book(bookIdx+1)">Next →</button>`;
+  const pills = CATS.map((c, k) => `<button type="button" class="${!shut && bookIdx === k ? 'on' : ''}" onclick="book(${k})">${c.name}</button>`).join('')
+    + `<button type="button" class="${!shut && bookIdx === CATS.length ? 'on' : ''}" onclick="book(${CATS.length})">Tasting</button>`;
+  $('ch').innerHTML = `<button type="button" class="ch-nav prev" onclick="book(bookIdx-1)" aria-label="Previous page">←</button>`
+    + `<div class="ch-pills">${pills}</div>`
+    + `<button type="button" class="ch-nav next" onclick="book(bookIdx+1)" aria-label="Next page">→</button>`;
 }
 
 function book(j) {
