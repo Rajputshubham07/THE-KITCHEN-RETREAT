@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/qr", "destination": "/qrcode/index.html" },
+    { "source": "/qr-code", "destination": "/qrcode/index.html" },
+    { "source": "/qrcode", "destination": "/qrcode/index.html" }
+  ]
 }
