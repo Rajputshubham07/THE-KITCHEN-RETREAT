@@ -17,11 +17,11 @@ button,a{touch-action:manipulation}
 button{cursor:pointer;font-weight:600}
 .y{background:var(--y);color:#3b0014;border:0}
 
-nav{backdrop-filter:blur(10px);position:sticky;top:max(8px,env(safe-area-inset-top,8px));z-index:5;display:flex;gap:12px;align-items:center;margin:8px auto -66px;width:94%;max-width:1380px;background:#6d0026b3;border:1px solid #fff3;color:#fff;border-radius:40px;padding:8px 18px}
+nav{backdrop-filter:blur(10px);position:sticky;top:max(8px,env(safe-area-inset-top,8px));z-index:5;display:flex;gap:12px;align-items:center;margin:8px auto -66px;width:94%;max-width:1380px;background:#6d0026b3;border:1px solid #fff3;color:#fff;border-radius:40px;padding:7px 18px}
 
 nav a{color:#fff;text-decoration:none;font-size:11px;font-weight:600;text-transform:uppercase}
-nav .l{margin-right:auto;font-size:18px;display:inline-flex;align-items:center;gap:10px}
-.nav-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--y);background:#fff}
+nav .l{margin-right:auto;font-size:24px;letter-spacing:.5px;display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
+.nav-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2.5px solid var(--y);background:#fbf7ee;box-shadow:0 3px 10px rgba(0,0,0,.22);flex:none}
 
 
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 25% 30%,#b42d4c,#99223f 45%,#5c1027);color:#fff}
@@ -56,7 +56,7 @@ h1 span{display:block;color:var(--y);white-space:nowrap}
 .round{width:44px;height:44px;border-radius:50%;background:none;color:#fff;padding:0}
 
 @media(max-width:800px){.stage{position:static;width:auto;height:auto;transform:none!important}
-.info{position:static;width:auto;padding:92px 5% 8px}
+.info{position:static;width:auto;padding:96px 5% 8px}
 h1{font-size:clamp(42px,12.5vw,68px)}
 h1 span{white-space:normal}
 .meter{flex-wrap:wrap;gap:10px}
@@ -236,12 +236,12 @@ dialog.drawer::backdrop{background:rgba(24,8,14,.38);backdrop-filter:blur(8px);-
 }
 
 @media(max-width:800px){
-  nav{width:96%;gap:8px;padding:7px 12px;margin:6px auto -60px}
-  nav .l{font-size:15px;gap:8px;min-width:0}
-  nav .l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body:not(.qr-page) .nav-logo{width:28px;height:28px}
-  body:not(.qr-page) nav a:not(.l){display:none}
-  nav button{padding:7px 12px;font-size:11px;white-space:nowrap}
+  nav{width:96%;gap:8px;padding:7px 12px;margin:6px auto -68px}
+  body:not(.qr-page) nav .l{flex:1;justify-content:center;text-align:center;margin-right:0;font-size:clamp(19px,5vw,23px);gap:9px;min-width:0}
+  body:not(.qr-page) nav .l span{white-space:nowrap}
+  body:not(.qr-page) .nav-logo{width:44px;height:44px}
+  body:not(.qr-page) nav a:not(.l),body:not(.qr-page) #track{display:none}
+  nav button{padding:7px 12px;font-size:11px;white-space:nowrap;flex:none}
   .order{grid-template-columns:1fr}
   .book{height:500px;font-size:11px}
   .book.shut,.book.back{transform:none}
