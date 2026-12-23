@@ -20,7 +20,7 @@ const ADDONS = [
   ['Ice Cream Scoop Add-on', 35],
 ];
 
-let h = 0, cart = {}, cat = -1, ch = 0, o = 0, disc = 0, orderMode = 'Dine-in', promoCode = '', promoMsg = '';
+let h = 0, cart = {}, cat = 0, ch = 0, o = 0, disc = 0, orderMode = 'Dine-in', promoCode = '', promoMsg = '';
 const PROMOS = {
   THALI20: [20, 60, 200],
   WOK20: [20, 80, 249],
@@ -358,14 +358,27 @@ const row = m => {
     </div>`;
 };
 
+function selectCat(j) {
+  cat = (j + CATS.length) % CATS.length;
+  $('q').value = '';
+  list();
+}
+
 function list() {
   let q = $('q').value.trim().toLowerCase();
-  $('cats').innerHTML = [
-    `<button type="button" class="${cat < 0 ? 'on' : ''}" onclick="cat=-1;list()"><img src="images/icons/combos-thalis.svg" alt="" class="cat-ic" width="16" height="16">All (${M.length})</button>`,
-    ...CATS.map((c, j) => `<button type="button" class="${cat === j ? 'on' : ''}" onclick="cat=${j};list()"><img src="${c.icon}" alt="" class="cat-ic" width="16" height="16">${c.name}</button>`)
-  ].join('');
-  let r = M.filter(m => (cat < 0 || m.c === cat) && (m.n.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || CATS[m.c].name.toLowerCase().includes(q))).map(row).join('');
-  $('list').innerHTML = r || '<p style="padding:20px 0">No dishes match your search. Try paneer, burger, momos, dosa or cold coffee.</p>';
+  $('cats').innerHTML = CATS.map((c, j) =>
+    `<button type="button" class="${!q && cat === j ? 'on' : ''}" onclick="selectCat(${j})"><img src="${c.icon}" alt="" class="cat-ic" width="16" height="16">${c.name}</button>`
+  ).join('');
+  let r = M.filter(m => q
+    ? (m.n.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || CATS[m.c].name.toLowerCase().includes(q))
+    : m.c === cat
+  ).map(row).join('');
+  let stepNav = !q ? `<div class="cat-step">
+    <button type="button" onclick="selectCat(${cat - 1})">← ${CATS[(cat - 1 + CATS.length) % CATS.length].name}</button>
+    <span>${CATS[cat].name}</span>
+    <button type="button" class="y" onclick="selectCat(${cat + 1})">${CATS[(cat + 1) % CATS.length].name} →</button>
+  </div>` : '';
+  $('list').innerHTML = (r || '<p style="padding:20px 0">No dishes match your search. Try paneer, burger, momos, dosa or cold coffee.</p>') + stepNav;
 }
 $('q').oninput = list;
 

@@ -437,6 +437,9 @@ footer a:hover{text-decoration:underline}
 .qty button{background:none;border:0;color:#fff;padding:0}
 .it .top{border:2px dashed #96243f;background:none;color:#96243f;font-size:9px;padding:3px 10px;text-transform:uppercase}
 .it .plus{width:34px;height:34px;justify-content:center;padding:4px}
+.cat-step{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #e6dcd6;flex-wrap:wrap}
+.cat-step span{font:700 11px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#96243f}
+.cat-step button{font-size:11px;padding:8px 14px}
 
 .tk{position:sticky;top:90px;margin-top:190px;background:var(--w);border-radius:20px;box-shadow:0 20px 40px #0002;overflow:hidden;max-height:calc(100vh - 100px);overflow-y:auto}
 
