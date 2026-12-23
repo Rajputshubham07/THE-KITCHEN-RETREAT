@@ -605,11 +605,10 @@ $('acc').onmouseover = $('acc').onclick = $('acc').onfocusin = e => {
   if (d) [...$('acc').children].forEach(x => x.classList.toggle('on', x == d));
 };
 
-// Celebrations & Guest Moments muted video reel
+// Celebrations & Banquet muted video reel (2 celebration videos)
 $('vid-reel').innerHTML = [
   ['public/videos/WhatsApp%20Video%202026-12-21%20at%2023.55.52.mp4', I.dining, 'Banquet Hall', 'Group & Kitty Parties'],
   ['public/videos/WhatsApp%20Video%202026-12-21%20at%2023.55.55%20(1).mp4', I.celebration, 'Celebrations', 'Birthday Parties'],
-  ['public/videos/WhatsApp%20Video%202026-12-21%20at%2023.55.55.mp4', I.counter, 'Guest Voices', 'Dine-In Experience'],
 ].map(([src, poster, kicker, title]) => `
   <div class="vid-card">
     <video autoplay muted loop playsinline preload="metadata" poster="${poster}" aria-hidden="true">
