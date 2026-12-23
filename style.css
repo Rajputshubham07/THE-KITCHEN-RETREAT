@@ -470,6 +470,7 @@ footer a:hover{text-decoration:underline}
 }
 
 /* Standalone QR Menu Book Page */
+body.qr-page{background:#f2edf1;min-height:100dvh}
 .qr-page nav{margin:10px auto 0}
 .qr-home-link{padding:7px 14px;border-radius:999px;font-weight:700!important}
 .qr-book-sec{padding-top:38px}

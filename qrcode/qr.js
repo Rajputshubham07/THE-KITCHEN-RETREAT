@@ -1,10 +1,10 @@
 const $ = i => document.getElementById(i);
 
-// Standalone QR Menu Book: starts directly open on Chapter 01, shows Half & Full pricing, NO cart / add buttons
-let shut = 0, busy = 0, bookIdx = 0, ch = 0, qrCat = -1;
+// Standalone QR Menu Book: starts on Front Cover, click book or chapters to flip and view Half & Full prices (NO cart)
+let shut = 1, busy = 0, bookIdx = -1, ch = 0;
 
 const front = `<div class="front-cov"><div class="front-top">${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><div class="cov-sub">The Menu</div><button type="button" class="cov-pill">TAP TO OPEN</button><div class="cov-est">EST. 2026 · LUCKNOW</div></div></div>`;
-const backCov = `<div class="back-cov"><div class="ty">Thank you</div>${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><a class="cov-pill" href="#qr-full-menu" onclick="event.stopPropagation()" style="text-decoration:none">VIEW FULL MENU</a></div>`;
+const backCov = `<div class="back-cov"><div class="ty">Thank you</div>${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><button type="button" class="cov-pill" onclick="event.stopPropagation();book(0)">OPEN MENU AGAIN</button></div>`;
 
 const cov = c => {
   if (c === CATS.length) {
@@ -115,43 +115,6 @@ $('bk').onclick = e => {
   book(bookIdx + (e.clientX < r.left + r.width / 2 ? -1 : 1));
 };
 
-// Initialize book open at Chapter 01
-$('bk').className = 'book';
-sides(cov(0), pg(0));
+$('bk').className = 'book shut';
+sides('', front);
 tabs();
-
-// Full View-Only Menu List (Search + Category Filter, Half & Full Pricing, NO cart)
-function renderQrList() {
-  const q = $('qr-q').value.trim().toLowerCase();
-  $('qr-cats').innerHTML = [
-    `<button type="button" class="${qrCat < 0 ? 'on' : ''}" onclick="qrCat=-1;renderQrList()"><img src="${I.allIcon}" alt="" class="cat-ic" width="16" height="16">All (${M.length})</button>`,
-    ...CATS.map((c, j) => `<button type="button" class="${qrCat === j ? 'on' : ''}" onclick="qrCat=${j};renderQrList()"><img src="${c.icon}" alt="" class="cat-ic" width="16" height="16">${c.name}</button>`)
-  ].join('');
-
-  const items = M.filter(m =>
-    (qrCat < 0 || m.c === qrCat) &&
-    (m.n.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || CATS[m.c].name.toLowerCase().includes(q))
-  );
-
-  $('qr-list').innerHTML = items.length ? items.map(m => `
-    <article class="qr-item">
-      <img src="${m.img}" alt="${m.n}" width="72" height="72" loading="lazy">
-      <div class="qr-item-body">
-        <h3>
-          <img src="${I.vegMark}" alt="Vegetarian" class="veg-ic" width="14" height="14">
-          <span>${m.n}</span>
-          ${m.badge ? `<mark>${m.badge}</mark>` : ''}
-        </h3>
-        <p>${m.desc}</p>
-        <div class="qr-item-foot">${formatBookPrice(m)}</div>
-      </div>
-    </article>`).join('')
-    : '<p style="padding:24px 0;text-align:center">No dishes match your search. Try paneer, burger, momos, dosa or cold coffee.</p>';
-}
-
-$('qr-q').oninput = renderQrList;
-renderQrList();
-
-if (location.protocol.startsWith('http')) {
-  $('qr-url-text').textContent = `${location.origin}/qrcode`;
-}
