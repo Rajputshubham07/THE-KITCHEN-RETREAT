@@ -115,6 +115,10 @@ $('bk').onclick = e => {
   book(bookIdx + (e.clientX < r.left + r.width / 2 ? -1 : 1));
 };
 
+document.querySelectorAll('[data-m]').forEach(e => {
+  e.innerHTML = `<div>${e.dataset.m.repeat(6)}</div><div>${e.dataset.m.repeat(6)}</div>`;
+});
+
 $('bk').className = 'book shut';
 sides('', front);
 tabs();
