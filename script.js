@@ -605,6 +605,22 @@ $('acc').onmouseover = $('acc').onclick = $('acc').onfocusin = e => {
   if (d) [...$('acc').children].forEach(x => x.classList.toggle('on', x == d));
 };
 
+// Celebrations & Guest Moments muted video reel
+$('vid-reel').innerHTML = [
+  ['public/videos/WhatsApp%20Video%202026-12-21%20at%2023.55.52.mp4', I.dining, 'Banquet Hall', 'Group & Kitty Parties'],
+  ['public/videos/WhatsApp%20Video%202026-12-21%20at%2023.55.55%20(1).mp4', I.celebration, 'Celebrations', 'Birthday Parties'],
+  ['public/videos/WhatsApp%20Video%202026-12-21%20at%2023.55.55.mp4', I.counter, 'Guest Voices', 'Dine-In Experience'],
+].map(([src, poster, kicker, title]) => `
+  <div class="vid-card">
+    <video autoplay muted loop playsinline preload="metadata" poster="${poster}" aria-hidden="true">
+      <source src="${src}" type="video/mp4">
+    </video>
+    <span class="a"><small>${kicker}</small>${title}</span>
+  </div>`).join('');
+
+// Enforce zero audio on all ambient videos
+document.querySelectorAll('video').forEach(v => { v.muted = true; v.defaultMuted = true; v.volume = 0; });
+
 // Coolers & Beverages Scroller (all from BEVERAGES (3.pdf)
 const COOLER_CARDS = [
   [I.coldCoffee, 'Cold Coffee'],
@@ -657,11 +673,7 @@ chip('times', [...Array(22)].map((_, j) => {
   return `${disp}:${j % 2 ? '30' : '00'} ${hr >= 12 ? 'PM' : 'AM'}`;
 }));
 
-let sl = 0;
-const RES_PICS = [I.dining, I.celebration, I.counter, I.exterior];
-const sh = () => $('pic').style.backgroundImage = `linear-gradient(#0000 50%,#000b),url(${RES_PICS[sl]})`;
-sh();
-setInterval(() => { sl = (sl + 1) % RES_PICS.length; sh(); }, 4000);
+$('pic').style.backgroundImage = `url(${I.celebration})`;
 
 const cl = v => Math.max(0, Math.min(1, v));
 let cur = 0;
