@@ -717,6 +717,33 @@ $('jf').onsubmit = e => {
   info('Thank you!', 'For instant table, banquet or takeaway offers, contact +91 88082 44816.');
 };
 
+$('cf').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target;
+  const msg = $('cf-msg');
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  msg.textContent = 'Sending...';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      msg.textContent = 'Thank you! Your message has been sent.';
+      form.reset();
+    } else {
+      msg.textContent = data.message || 'Could not send message. Please try again.';
+    }
+  } catch {
+    msg.textContent = 'Network error. Please try again or call +91 88082 44816.';
+  } finally {
+    btn.disabled = false;
+  }
+};
+
 S(0);
 O(0);
 draw();

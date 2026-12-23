@@ -169,6 +169,29 @@
     </p>
   </section>
 
+  <section id="contact" class="contact-sec" aria-labelledby="contact-heading">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <b style="color:var(--y);letter-spacing:3px;font-size:11px">— WRITE TO US</b>
+        <h2 id="contact-heading">Send us a <b>message</b></h2>
+        <p>Questions about banquet hall packages, birthday celebrations, group bookings, or catering in Jankipuram? Drop us a message and our team will reply shortly.</p>
+      </div>
+      <form class="contact-fm" id="cf" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="fdd062b8-ef88-49fb-bc76-2176cacf9c62">
+        <input type="hidden" name="subject" value="New Inquiry — The Kitchen Retreat">
+        <div class="contact-grid">
+          <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" required>
+          <input type="email" name="email" placeholder="Your email" autocomplete="email" aria-label="Your email" required>
+        </div>
+        <textarea name="message" rows="4" placeholder="Your message (table inquiry, banquet event, feedback...)" aria-label="Your message" required></textarea>
+        <div class="row" style="justify-content:space-between">
+          <span id="cf-msg" aria-live="polite"></span>
+          <button type="submit" class="y">Submit Form</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <div class="m a" style="font-size:40px" data-m="Where comfort meets celebration. ✦ " aria-hidden="true"></div>
   <div class="strip" id="strip" aria-hidden="true"></div>
 </main>
