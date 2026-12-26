@@ -808,7 +808,15 @@ $('cf').onsubmit = async e => {
 S(0);
 O(0);
 draw();
-$('pl').insertAdjacentHTML('beforeend', `<button type="button" onclick="$('q').focus()">+ ADD MORE</button>`);
+$('pl').insertAdjacentHTML('beforeend', `
+  <div class="pl-brand" aria-hidden="true">
+    <div class="pl-crest"></div>
+    <small>WELCOME TO</small>
+    <strong class="a">THE KITCHEN<br>RETREAT</strong>
+    <span>HOTEL · RESTAURANT · BANQUET</span>
+  </div>
+  <button type="button" onclick="$('q').focus()">+ ADD MORE</button>
+`);
 
 const nv = document.querySelector('nav'), LK = [...nv.querySelectorAll('a:not(.l)')];
 function spy() {

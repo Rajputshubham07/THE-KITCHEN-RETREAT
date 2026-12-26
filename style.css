@@ -435,15 +435,24 @@ nav a.on{background:var(--y);color:#2a000d}
 .tapes .m.tilt{top:58px;transform:rotate(-3deg);background:#96243f;z-index:1}
 .tapes .m.alt{top:66px;transform:rotate(2.5deg)}
 
-.tbl{display:grid;grid-template-columns:minmax(290px,35%) minmax(340px,1fr) minmax(260px,25%);column-gap:2.2%;padding:40px 2.5% 60px;align-items:start;scroll-margin-top:60px;max-width:1600px;margin:auto}
+.tbl{display:grid;grid-template-columns:minmax(250px,33%) minmax(310px,1fr) minmax(240px,24%);column-gap:2%;padding:40px 2.5% 60px;align-items:start;scroll-margin-top:60px;max-width:1600px;margin:auto}
 
-.pl{position:sticky;top:110px;margin-top:160px;width:542px;height:542px;margin-left:-40px;border-radius:50%;background:radial-gradient(#f3e0df,#e8d3d2);border:18px solid #9a634d;box-shadow:inset 0 0 0 4px #754536,inset 0 0 0 22px #fff3,0 30px 50px #0002;zoom:var(--z,clamp(.62,calc(100vw / 1470),1))}
+.pl{position:sticky;top:110px;margin-top:160px;width:542px;height:542px;margin-left:-24px;border-radius:50%;overflow:hidden;background:radial-gradient(#f3e0df,#e8d3d2);border:18px solid #9a634d;box-shadow:inset 0 0 0 4px #754536,inset 0 0 0 22px #fff3,0 30px 50px #0002;zoom:var(--z,clamp(.54,calc(100vw / 1520),1))}
+.pl::before{content:"";position:absolute;inset:-16px;background:url(images/restaurant-dining.jpg) center/cover;filter:blur(12px) saturate(1.15);opacity:.28;pointer-events:none}
+.pl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(250,246,242,.48),rgba(232,210,208,.76));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
 
-.pl img{position:absolute;width:172px;height:172px;border-radius:50%;object-fit:cover;border:16px solid #fff;box-shadow:0 14px 24px #0003;animation:drop .6s cubic-bezier(.2,1.5,.5,1)}
+.pl-brand{position:absolute;inset:56px;z-index:1;border-radius:50%;border:2px dashed rgba(150,36,63,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;transition:opacity .45s,filter .45s}
+.pl-crest{width:112px;height:112px;border-radius:50%;background:url(images/kitchen-retreat-logo.jpg) center/cover;border:3px solid rgba(251,209,31,.72);opacity:.78;filter:blur(.7px);box-shadow:0 10px 26px rgba(109,0,38,.16);margin-bottom:14px}
+.pl-brand small{font:700 10px Poppins,sans-serif;letter-spacing:3.5px;color:rgba(150,36,63,.62);text-transform:uppercase;margin-bottom:4px;filter:blur(.3px)}
+.pl-brand strong{font-size:38px;line-height:.96;color:rgba(150,36,63,.64);letter-spacing:1px;filter:blur(.5px);text-shadow:0 2px 16px rgba(255,255,255,.8)}
+.pl-brand span{margin-top:8px;font:600 9.5px Poppins,sans-serif;letter-spacing:2.5px;color:rgba(36,21,26,.52);text-transform:uppercase;filter:blur(.3px)}
+.pl:has(img) .pl-brand{opacity:.2;filter:blur(4px)}
+
+.pl img{position:absolute;z-index:2;width:172px;height:172px;border-radius:50%;object-fit:cover;border:16px solid #fff;box-shadow:0 14px 24px #0003;animation:drop .6s cubic-bezier(.2,1.5,.5,1)}
 @keyframes drop{from{transform:scale(0) rotate(-90deg)}
 }
 
-.pl button{position:absolute;left:220px;bottom:36px;background:#d43b6c;color:#fff;border:0;font-size:11px}
+.pl button{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:32px;background:#d43b6c;color:#fff;border:0;font-size:11px;white-space:nowrap}
 
 .mid{color:var(--t);min-width:0}
 .mid h2{text-align:left;color:#96243f;font-size:clamp(56px,6.5vw,96px);line-height:.95;margin:10px 0 24px}
@@ -495,8 +504,7 @@ footer a:hover{text-decoration:underline}
 .fly{position:fixed;width:60px;height:60px;border-radius:50%;border:4px solid #fff;object-fit:cover;z-index:9;pointer-events:none}
 
 @media(max-width:1000px){.tbl{display:flex;flex-direction:column;align-items:stretch;padding:24px 4%;gap:22px}
-.pl{position:relative;top:0;margin:0 auto;--z:.55}
-.pl:not(:has(img)){display:none}
+.pl{position:relative;top:0;margin:0 auto;--z:.52}
 .tk{position:static;margin:0;max-height:none;order:3}
 #cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 #cats::-webkit-scrollbar{display:none}
