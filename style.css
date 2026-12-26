@@ -622,7 +622,17 @@ body.admin-page{background:var(--c);min-height:100dvh}
 .adm-oid{font:400 22px Anton,sans-serif;color:#96243f;margin-right:8px}
 .adm-mode{display:inline-block;background:var(--y);color:#240810;border-radius:999px;padding:2px 10px;font:700 10px Poppins,sans-serif;text-transform:uppercase;vertical-align:middle}
 .adm-meta{display:block;font-size:12px;color:#6d5c61;margin-top:4px}
-.adm-done{background:#1c0c11;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:11px;flex:none}
+.adm-done{background:#166534;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:11px;flex:none}
+.adm-reopen{background:#f3ebe4;color:#24151a;border:0;border-radius:999px;padding:7px 14px;font-size:11px;flex:none}
+.adm-del{background:#fee2e2;color:#991b1b;border:0;border-radius:50%;width:30px;height:30px;padding:0;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.adm-card-btns{display:flex;align-items:center;gap:8px;flex:none}
+.adm-tabs{display:inline-flex;gap:6px;background:#efe6df;border-radius:999px;padding:5px;margin-bottom:20px;flex-wrap:wrap}
+.adm-tabs button{border:0;background:transparent;color:#4a383d;border-radius:999px;padding:9px 18px;font:700 12px Poppins,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.adm-tabs button.on{background:#96243f;color:#fff;box-shadow:0 6px 16px rgba(150,36,63,.24)}
+.adm-tab-n{background:rgba(0,0,0,.12);border-radius:999px;padding:1px 8px;font-size:11px}
+.adm-tabs button.on .adm-tab-n{background:var(--y);color:#240810}
+.adm-done-tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:2px 10px;font:700 10px Poppins,sans-serif;text-transform:uppercase;margin-left:6px;vertical-align:middle}
+.adm-card.is-done{border-color:#bbf7d0;background:#fcfffd}
 .adm-items{padding:10px 0}
 .adm-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dotted #ebe2dc;font-size:13.5px}
 .adm-item:last-child{border-bottom:0}
