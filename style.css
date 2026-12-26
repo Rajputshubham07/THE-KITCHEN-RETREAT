@@ -57,8 +57,13 @@ h1 span{display:block;color:var(--y);white-space:nowrap}
 .dot.on{width:34px;background:var(--y)}
 .round{width:44px;height:44px;border-radius:50%;background:none;color:#fff;padding:0}
 
+.mob-dock{display:none}
 @media(max-width:800px){.stage{position:static;width:auto;height:auto;transform:none!important}
-.info{position:static;width:auto;padding:96px 5% 8px}
+.mob-dock{display:flex;gap:8px;overflow-x:auto;padding:82px 4% 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mob-dock::-webkit-scrollbar{display:none}
+.mob-dock a,.mob-dock button{flex:none;white-space:nowrap;border-radius:999px;padding:7px 14px;font:600 11.5px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.4px;text-decoration:none;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26)}
+.mob-dock a[href="hotel/"],.mob-dock a[href="banquet/"]{background:var(--y);color:#240810;border-color:transparent;font-weight:700}
+.info{position:static;width:auto;padding:18px 5% 8px}
 h1{font-size:clamp(42px,12.5vw,68px)}
 h1 span{white-space:normal}
 .meter{flex-wrap:wrap;gap:10px}

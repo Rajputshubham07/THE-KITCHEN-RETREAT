@@ -1,0 +1,18 @@
+{
+  "name": "The Kitchen Retreat",
+  "short_name": "Kitchen Retreat",
+  "description": "Pure vegetarian restaurant, digital menu book, hotel stay & banquet hall in Jankipuram, Lucknow.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#6d0026",
+  "theme_color": "#6d0026",
+  "icons": [
+    {
+      "src": "/images/kitchen-retreat-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

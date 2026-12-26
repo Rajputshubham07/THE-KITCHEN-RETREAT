@@ -456,7 +456,7 @@ function T(i) {
   $('dg').showModal();
 }
 
-$('track').onclick = () => {
+function openTrackOrder() {
   const orders = window.KRStore ? window.KRStore.getLocalOrders() : [];
   if (orders.length) {
     const latest = orders[0];
@@ -464,7 +464,9 @@ $('track').onclick = () => {
     return;
   }
   info('Call The Kitchen Retreat', 'No order placed yet. Place an order from the menu or call +91 88082 44816, +91 91406 47633 or +91 78498 92371.');
-};
+}
+$('track').onclick = openTrackOrder;
+if ($('mob-track')) $('mob-track').onclick = openTrackOrder;
 $('my-table-btn').onclick = openTableDrawer;
 $('banquet-info-btn').onclick = () => info('Banquet & Birthday Celebrations', 'Celebrate birthdays, anniversaries and family get-togethers at our Jankipuram Banquet Hall. Call +91 88082 44816 for packages.');
 
