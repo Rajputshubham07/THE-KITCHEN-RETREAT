@@ -28,7 +28,7 @@ const PROMOS = {
   CHILL30: [0, 30, 199],
   FIRST20: [20, 100, 199],
 };
-const oid = 'KR-' + (1000 + Math.random() * 9000 | 0);
+let oid = 'KR-' + (1000 + Math.random() * 9000 | 0);
 
 function S(i) {
   h = i;
@@ -185,10 +185,66 @@ function proceedCheckout() {
     return;
   }
   closeTableDrawer();
-  info(
-    `Order ${oid} (${orderMode})`,
-    'Your table summary is ready! Call +91 88082 44816, +91 91406 47633 or +91 78498 92371 to confirm your order with The Kitchen Retreat.'
-  );
+
+  let s = 0;
+  let items = Object.entries(cart).map(([k, q]) => {
+    let [iStr, xStr, sz] = k.split('|');
+    let i = +iStr, x = +xStr, m = M[i];
+    let unit = itemUnitPrice(m, sz) + x;
+    let total = unit * q;
+    s += total;
+    let szTag = m.pFull ? ` (${sz === 'full' ? 'Full' : 'Half'})` : '';
+    return { name: `${m.n}${szTag}${x ? ' + add-ons' : ''}`, qty: q, unitPrice: unit, total };
+  });
+  let off = disc && s >= disc[2] ? (disc[0] ? Math.min(disc[1], Math.round(s * disc[0] / 100)) : disc[1]) : 0;
+  let gst = Math.round((s - off) * .05);
+  let grandTotal = Math.max(0, s - off + gst);
+
+  $('dg').innerHTML = `
+    <h3>Place Order · ${oid}</h3>
+    <p style="margin:8px 0 12px">${n} ${n === 1 ? 'item' : 'items'} · ${orderMode} · Total <b>${rupee(grandTotal)}</b></p>
+    <form id="place-order-form" class="co-form">
+      <input id="co-name" placeholder="Name or Table No. (e.g. Table 4)" autocomplete="name" aria-label="Customer name or Table number">
+      <input id="co-phone" type="tel" inputmode="numeric" placeholder="Mobile number (optional)" autocomplete="tel-national" aria-label="Mobile number">
+      <div class="row">
+        <button type="submit" class="y">Confirm &amp; Place Order →</button>
+        <button type="button" onclick="$('dg').close()">Cancel</button>
+      </div>
+    </form>`;
+
+  $('place-order-form').onsubmit = e => {
+    e.preventDefault();
+    const placedId = oid;
+    const customer = ($('co-name').value || '').trim() || 'Walk-in Guest';
+    const phone = ($('co-phone').value || '').trim();
+    const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const order = { id: placedId, mode: orderMode, customer, phone, time, items, subtotal: s, discount: off, gst, total: grandTotal };
+
+    try {
+      const prev = JSON.parse(localStorage.getItem('kr_orders_v1') || '[]');
+      const next = [order, ...(Array.isArray(prev) ? prev : [])];
+      localStorage.setItem('kr_orders_v1', JSON.stringify(next));
+      if ('BroadcastChannel' in window) {
+        new BroadcastChannel('kr_orders').postMessage('update');
+      }
+    } catch {}
+
+    cart = {};
+    promoCode = '';
+    disc = 0;
+    promoMsg = '';
+    oid = 'KR-' + (1000 + Math.random() * 9000 | 0);
+    draw();
+
+    $('dg').innerHTML = `
+      <h3>Order ${placedId} Placed!</h3>
+      <p style="margin:12px 0">Your ${orderMode} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been sent to the kitchen.</p>
+      <div class="row">
+        <a class="y" href="admin/" style="text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:700">Open Admin Panel →</a>
+        <button type="button" onclick="$('dg').close()">Close</button>
+      </div>`;
+  };
+  $('dg').showModal();
 }
 
 function renderDrawer() {
@@ -403,7 +459,17 @@ function T(i) {
   $('dg').showModal();
 }
 
-$('track').onclick = () => info('Call The Kitchen Retreat', 'Need a live order update or takeaway? Call +91 88082 44816, +91 91406 47633 or +91 78498 92371.');
+$('track').onclick = () => {
+  try {
+    const orders = JSON.parse(localStorage.getItem('kr_orders_v1') || '[]');
+    if (Array.isArray(orders) && orders.length) {
+      const latest = orders[0];
+      info(`Latest Order · ${latest.id}`, `${latest.mode} · ${latest.items.length} ${latest.items.length === 1 ? 'item' : 'items'} · ${rupee(latest.total)} (${latest.time}). For updates call +91 88082 44816.`);
+      return;
+    }
+  } catch {}
+  info('Call The Kitchen Retreat', 'No order placed yet. Place an order from the menu or call +91 88082 44816, +91 91406 47633 or +91 78498 92371.');
+};
 $('my-table-btn').onclick = openTableDrawer;
 $('banquet-info-btn').onclick = () => info('Banquet & Birthday Celebrations', 'Celebrate birthdays, anniversaries and family get-togethers at our Jankipuram Banquet Hall. Call +91 88082 44816 for packages.');
 

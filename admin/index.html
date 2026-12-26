@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Admin Orders — The Kitchen Retreat</title>
+<link rel="icon" type="image/jpeg" href="/images/kitchen-retreat-logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-page">
+<nav class="lt qr-nav" aria-label="Admin Navigation">
+  <a class="qr-brand-logo" href="/" aria-label="The Kitchen Retreat Home">
+    <img src="/images/kitchen-retreat-logo.jpg" alt="The Kitchen Retreat Logo" width="60" height="60" class="nav-logo">
+  </a>
+  <span class="a qr-brand-name">Orders Admin</span>
+  <a class="y qr-home-link" href="/">Main Website →</a>
+</nav>
+
+<main class="adm-main">
+  <div class="adm-head">
+    <div>
+      <p class="book-eyebrow" style="text-align:left">— LIVE KITCHEN ORDERS</p>
+      <h1 class="adm-title">Incoming <b>Orders</b></h1>
+    </div>
+    <div class="adm-actions">
+      <span class="adm-count" id="adm-count">0 orders</span>
+      <button type="button" id="adm-clear">Clear all</button>
+    </div>
+  </div>
+  <div id="adm-list" class="adm-list"></div>
+</main>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>

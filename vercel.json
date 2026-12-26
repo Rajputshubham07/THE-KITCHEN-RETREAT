@@ -5,6 +5,7 @@
   "rewrites": [
     { "source": "/qr", "destination": "/qrcode/index.html" },
     { "source": "/qr-code", "destination": "/qrcode/index.html" },
-    { "source": "/qrcode", "destination": "/qrcode/index.html" }
+    { "source": "/qrcode", "destination": "/qrcode/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" }
   ]
 }
