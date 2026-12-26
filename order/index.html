@@ -3,21 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Admin Orders — The Kitchen Retreat</title>
+<title>Order Panel — The Kitchen Retreat</title>
 <link rel="icon" type="image/jpeg" href="/images/kitchen-retreat-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="admin-page">
-<nav class="lt qr-nav" aria-label="Admin Navigation">
+<nav class="lt qr-nav" aria-label="Order Panel Navigation">
   <a class="qr-brand-logo" href="/" aria-label="The Kitchen Retreat Home">
     <img src="/images/kitchen-retreat-logo.jpg" alt="The Kitchen Retreat Logo" width="60" height="60" class="nav-logo">
   </a>
-  <span class="a qr-brand-name">Orders Admin</span>
+  <span class="a qr-brand-name">Order Panel</span>
   <a class="y qr-home-link" href="/">Main Website →</a>
 </nav>
 
-<main class="adm-main">
+<section class="adm-gate" id="adm-gate" aria-labelledby="adm-lock-title">
+  <form class="adm-lock-card" id="adm-lock-form">
+    <img src="/images/kitchen-retreat-logo.jpg" alt="The Kitchen Retreat" width="76" height="76">
+    <p class="book-eyebrow">— PROTECTED ACCESS</p>
+    <h1 id="adm-lock-title" class="adm-lock-h">Order <b>Panel</b></h1>
+    <p class="adm-lock-sub">Enter password to view and manage incoming kitchen orders.</p>
+    <div class="adm-pw-wrap">
+      <input type="password" id="adm-pw" placeholder="Enter password" autocomplete="current-password" aria-label="Order panel password" required>
+      <button type="button" id="adm-pw-toggle" aria-label="Show password">Show</button>
+    </div>
+    <p class="adm-pw-err" id="adm-pw-err" aria-live="polite"></p>
+    <button type="submit" class="y adm-unlock-btn">Unlock Orders →</button>
+  </form>
+</section>
+
+<main class="adm-main" id="adm-main" hidden>
   <div class="adm-head">
     <div>
       <p class="book-eyebrow" style="text-align:left">— LIVE KITCHEN ORDERS</p>
@@ -27,6 +42,7 @@
       <span class="adm-count" id="adm-source">Connecting...</span>
       <span class="adm-count" id="adm-count">0 orders</span>
       <button type="button" id="adm-clear">Clear all</button>
+      <button type="button" id="adm-lock-btn">Lock</button>
     </div>
   </div>
   <div id="adm-setup" class="adm-setup" hidden></div>
@@ -34,6 +50,6 @@
 </main>
 
 <script src="/orders-store.js"></script>
-<script src="/admin/admin.js"></script>
+<script src="/order/order.js"></script>
 </body>
 </html>

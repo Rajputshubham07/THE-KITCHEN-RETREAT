@@ -235,9 +235,9 @@ function proceedCheckout() {
 
     $('dg').innerHTML = `
       <h3>Order ${placedId} Placed!</h3>
-      <p style="margin:12px 0">Your ${orderMode} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been ${result.synced ? 'saved live to Supabase & sent to Admin Panel' : 'saved locally (run supabase/schema.sql in Supabase for multi-device sync)'}.</p>
+      <p style="margin:12px 0">Your ${orderMode} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been ${result.synced ? 'saved live to Supabase & sent to Order Panel' : 'saved locally (run supabase/schema.sql in Supabase for multi-device sync)'}.</p>
       <div class="row">
-        <a class="y" href="admin/" style="text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:700">Open Admin Panel →</a>
+        <a class="y" href="order/" style="text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:700">Open Order Panel →</a>
         <button type="button" onclick="$('dg').close()">Close</button>
       </div>`;
   };

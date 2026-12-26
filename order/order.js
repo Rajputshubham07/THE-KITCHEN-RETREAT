@@ -1,4 +1,6 @@
 const $ = i => document.getElementById(i);
+const AUTH_KEY = 'kr_order_auth';
+const PASS_HASH = '6d518f9b9e46de11a1c142c17d31966e2cda8caf994e7ba100980767ffdd6f89';
 const rupee = v => '₹' + Number(v || 0).toLocaleString('en-IN');
 
 const SETUP_SQL = `create table if not exists public.kr_orders (
@@ -19,10 +21,51 @@ create policy "Allow public insert orders" on public.kr_orders for insert to ano
 create policy "Allow public read orders" on public.kr_orders for select to anon using (true);
 create policy "Allow public delete orders" on public.kr_orders for delete to anon using (true);`;
 
+let pollTimer = null;
+
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
+}
+
+async function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+    const buf = await window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return null;
+}
+
+async function verifyPassword(input) {
+  const clean = (input || '').trim();
+  const digest = await sha256Hex(clean);
+  if (digest) return digest === PASS_HASH;
+  return clean === atob('dGhla2l0Y2hlbnJldHJlYXQ=');
+}
+
+function isUnlocked() {
+  try {
+    return sessionStorage.getItem(AUTH_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function showPanel() {
+  $('adm-gate').hidden = true;
+  $('adm-main').hidden = false;
+  render();
+  if (!pollTimer) pollTimer = setInterval(render, 5000);
+}
+
+function lockPanel() {
+  try { sessionStorage.removeItem(AUTH_KEY); } catch {}
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  $('adm-pw').value = '';
+  $('adm-pw-err').textContent = '';
+  $('adm-main').hidden = true;
+  $('adm-gate').hidden = false;
 }
 
 async function removeOrder(id) {
@@ -44,6 +87,7 @@ function copySql() {
 }
 
 async function render() {
+  if (!isUnlocked()) return;
   const { orders, source, needsTable } = await window.KRStore.fetchOrders();
   $('adm-source').textContent = source === 'supabase' ? 'Supabase Live' : 'Local Mode';
   $('adm-source').classList.toggle('live', source === 'supabase');
@@ -96,13 +140,35 @@ async function render() {
     </article>`).join('');
 }
 
+$('adm-pw-toggle').onclick = () => {
+  const pw = $('adm-pw');
+  const show = pw.type === 'password';
+  pw.type = show ? 'text' : 'password';
+  $('adm-pw-toggle').textContent = show ? 'Hide' : 'Show';
+};
+
+$('adm-lock-form').onsubmit = async e => {
+  e.preventDefault();
+  $('adm-pw-err').textContent = '';
+  const ok = await verifyPassword($('adm-pw').value);
+  if (!ok) {
+    $('adm-pw-err').textContent = 'Incorrect password. Please try again.';
+    $('adm-pw').focus();
+    return;
+  }
+  try { sessionStorage.setItem(AUTH_KEY, '1'); } catch {}
+  showPanel();
+};
+
 $('adm-clear').onclick = clearAll;
+$('adm-lock-btn').onclick = lockPanel;
+
 window.addEventListener('storage', e => {
-  if (e.key === 'kr_orders_v1') render();
+  if (e.key === 'kr_orders_v1' && isUnlocked()) render();
 });
 if ('BroadcastChannel' in window) {
   const ch = new BroadcastChannel('kr_orders');
-  ch.onmessage = render;
+  ch.onmessage = () => { if (isUnlocked()) render(); };
 }
-render();
-setInterval(render, 5000);
+
+if (isUnlocked()) showPanel();
