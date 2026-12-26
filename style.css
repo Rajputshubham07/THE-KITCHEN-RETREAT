@@ -6,7 +6,9 @@
 
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:14px/1.5 Poppins,sans-serif;background:var(--c);color:var(--t);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{font:14px/1.5 Poppins,sans-serif;background:var(--c);color:var(--t);overflow-x:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+input,textarea,select,code{user-select:text;-webkit-user-select:text}
+img,video{-webkit-user-drag:none;user-drag:none}
 
 h1,h2,h3,.a{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
 h2{font-size:clamp(34px,5vw,62px);color:#c4004a;text-align:center}
@@ -194,6 +196,7 @@ footer>small{display:block;max-width:1380px;margin:12px auto 0}
 .ghost{font-size:10.5vw;white-space:nowrap;color:#4a0b1d;text-align:center}
 
 dialog{border:0;border-radius:18px;padding:24px;background:var(--d);color:#fff;width:min(460px,92vw);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain}
+dialog:not(.drawer){margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 dialog::backdrop{background:#000a}
 dialog label{display:block;padding:7px}
 
@@ -435,7 +438,7 @@ nav a.on{background:var(--y);color:#2a000d}
 .tapes .m.tilt{top:58px;transform:rotate(-3deg);background:#96243f;z-index:1}
 .tapes .m.alt{top:66px;transform:rotate(2.5deg)}
 
-.tbl{display:grid;grid-template-columns:minmax(250px,33%) minmax(310px,1fr) minmax(240px,24%);column-gap:2%;padding:40px 2.5% 60px;align-items:start;scroll-margin-top:60px;max-width:1600px;margin:auto}
+.tbl{display:grid;grid-template-columns:minmax(240px,32%) minmax(320px,1fr) minmax(250px,24%);column-gap:2%;padding:40px 24px 60px;align-items:start;scroll-margin-top:60px;max-width:1600px;margin:auto}
 
 .pl{position:sticky;top:110px;margin-top:160px;width:542px;height:542px;margin-left:-24px;border-radius:50%;overflow:hidden;background:radial-gradient(#f3e0df,#e8d3d2);border:18px solid #9a634d;box-shadow:inset 0 0 0 4px #754536,inset 0 0 0 22px #fff3,0 30px 50px #0002;zoom:var(--z,clamp(.54,calc(100vw / 1520),1))}
 .pl::before{content:"";position:absolute;inset:-16px;background:url(images/restaurant-dining.jpg) center/cover;filter:blur(12px) saturate(1.15);opacity:.28;pointer-events:none}

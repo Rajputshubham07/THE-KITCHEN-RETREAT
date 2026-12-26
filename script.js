@@ -1,4 +1,5 @@
 const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Hero wheel: 6 signature dishes matching exact menu items (menu catalog loaded from menu-data.js)
 const findId = name => M.findIndex(m => m.n === name);
@@ -219,12 +220,12 @@ function proceedCheckout() {
     btn.textContent = 'Placing order...';
 
     const placedId = oid;
-    const customer = ($('co-name').value || '').trim() || 'Walk-in Guest';
-    const phone = ($('co-phone').value || '').trim();
+    const customer = (($('co-name').value || '').trim() || 'Walk-in Guest').slice(0, 60);
+    const phone = ($('co-phone').value || '').replace(/[^\d+ -]/g, '').trim().slice(0, 15);
     const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     const order = { id: placedId, mode: orderMode, customer, phone, time, items, subtotal: s, discount: off, gst, total: grandTotal };
 
-    const result = await window.KRStore.saveOrder(order);
+    await window.KRStore.saveOrder(order);
 
     cart = {};
     promoCode = '';
@@ -234,11 +235,10 @@ function proceedCheckout() {
     draw();
 
     $('dg').innerHTML = `
-      <h3>Order ${placedId} Placed!</h3>
-      <p style="margin:12px 0">Your ${orderMode} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been ${result.synced ? 'saved live to Supabase & sent to Order Panel' : 'saved locally (run supabase/schema.sql in Supabase for multi-device sync)'}.</p>
+      <h3>Order ${esc(placedId)} Placed!</h3>
+      <p style="margin:12px 0">Thank you! Your ${esc(orderMode)} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been sent to our kitchen.</p>
       <div class="row">
-        <a class="y" href="order/" style="text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:700">Open Order Panel →</a>
-        <button type="button" onclick="$('dg').close()">Close</button>
+        <button type="button" class="y" onclick="$('dg').close()">Done</button>
       </div>`;
   };
   $('dg').showModal();
@@ -460,7 +460,7 @@ $('track').onclick = () => {
   const orders = window.KRStore ? window.KRStore.getLocalOrders() : [];
   if (orders.length) {
     const latest = orders[0];
-    info(`Latest Order · ${latest.id}`, `${latest.mode} · ${(latest.items || []).length} ${(latest.items || []).length === 1 ? 'item' : 'items'} · ${rupee(latest.total)} (${latest.time}). For updates call +91 88082 44816.`);
+    info(`Latest Order · ${esc(latest.id)}`, `${esc(latest.mode)} · ${(latest.items || []).length} ${(latest.items || []).length === 1 ? 'item' : 'items'} · ${rupee(latest.total)} (${esc(latest.time)}). For updates call +91 88082 44816.`);
     return;
   }
   info('Call The Kitchen Retreat', 'No order placed yet. Place an order from the menu or call +91 88082 44816, +91 91406 47633 or +91 78498 92371.');
@@ -835,3 +835,18 @@ function spy() {
 }
 addEventListener('scroll', spy);
 spy();
+
+// Content copy & hotlink deterrents (allow normal typing in inputs/textareas)
+document.addEventListener('contextmenu', e => {
+  if (!e.target.closest('input, textarea, select')) e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+  if (e.target.closest('img, video')) e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's' || (e.shiftKey && (k === 'i' || k === 'j' || k === 'c')))) {
+    e.preventDefault();
+  }
+  if (e.key === 'F12') e.preventDefault();
+});

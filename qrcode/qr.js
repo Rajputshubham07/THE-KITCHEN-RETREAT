@@ -122,3 +122,13 @@ document.querySelectorAll('[data-m]').forEach(e => {
 $('bk').className = 'book shut';
 sides('', front);
 tabs();
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dragstart', e => { if (e.target.closest('img')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's' || (e.shiftKey && (k === 'i' || k === 'j' || k === 'c')))) {
+    e.preventDefault();
+  }
+  if (e.key === 'F12') e.preventDefault();
+});

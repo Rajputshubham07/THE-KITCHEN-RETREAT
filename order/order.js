@@ -51,15 +51,6 @@ function showPanel() {
   if (!pollTimer) pollTimer = setInterval(render, 5000);
 }
 
-function lockPanel() {
-  try { sessionStorage.removeItem(AUTH_KEY); } catch {}
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-  $('adm-pw').value = '';
-  $('adm-pw-err').textContent = '';
-  $('adm-main').hidden = true;
-  $('adm-gate').hidden = false;
-}
-
 async function removeOrder(id) {
   await window.KRStore.deleteOrder(id);
   render();
@@ -154,7 +145,6 @@ $('adm-lock-form').onsubmit = async e => {
 };
 
 $('adm-clear').onclick = clearAll;
-$('adm-lock-btn').onclick = lockPanel;
 
 window.addEventListener('storage', e => {
   if (e.key === 'kr_orders_v1' && isUnlocked()) render();
