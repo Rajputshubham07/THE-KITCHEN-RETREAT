@@ -24,13 +24,16 @@
       <h1 class="adm-title">Incoming <b>Orders</b></h1>
     </div>
     <div class="adm-actions">
+      <span class="adm-count" id="adm-source">Connecting...</span>
       <span class="adm-count" id="adm-count">0 orders</span>
       <button type="button" id="adm-clear">Clear all</button>
     </div>
   </div>
+  <div id="adm-setup" class="adm-setup" hidden></div>
   <div id="adm-list" class="adm-list"></div>
 </main>
 
+<script src="/orders-store.js"></script>
 <script src="/admin/admin.js"></script>
 </body>
 </html>

@@ -212,22 +212,19 @@ function proceedCheckout() {
       </div>
     </form>`;
 
-  $('place-order-form').onsubmit = e => {
+  $('place-order-form').onsubmit = async e => {
     e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Placing order...';
+
     const placedId = oid;
     const customer = ($('co-name').value || '').trim() || 'Walk-in Guest';
     const phone = ($('co-phone').value || '').trim();
     const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     const order = { id: placedId, mode: orderMode, customer, phone, time, items, subtotal: s, discount: off, gst, total: grandTotal };
 
-    try {
-      const prev = JSON.parse(localStorage.getItem('kr_orders_v1') || '[]');
-      const next = [order, ...(Array.isArray(prev) ? prev : [])];
-      localStorage.setItem('kr_orders_v1', JSON.stringify(next));
-      if ('BroadcastChannel' in window) {
-        new BroadcastChannel('kr_orders').postMessage('update');
-      }
-    } catch {}
+    const result = await window.KRStore.saveOrder(order);
 
     cart = {};
     promoCode = '';
@@ -238,7 +235,7 @@ function proceedCheckout() {
 
     $('dg').innerHTML = `
       <h3>Order ${placedId} Placed!</h3>
-      <p style="margin:12px 0">Your ${orderMode} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been sent to the kitchen.</p>
+      <p style="margin:12px 0">Your ${orderMode} order (${n} ${n === 1 ? 'item' : 'items'} · ${rupee(grandTotal)}) has been ${result.synced ? 'saved live to Supabase & sent to Admin Panel' : 'saved locally (run supabase/schema.sql in Supabase for multi-device sync)'}.</p>
       <div class="row">
         <a class="y" href="admin/" style="text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:700">Open Admin Panel →</a>
         <button type="button" onclick="$('dg').close()">Close</button>
@@ -460,14 +457,12 @@ function T(i) {
 }
 
 $('track').onclick = () => {
-  try {
-    const orders = JSON.parse(localStorage.getItem('kr_orders_v1') || '[]');
-    if (Array.isArray(orders) && orders.length) {
-      const latest = orders[0];
-      info(`Latest Order · ${latest.id}`, `${latest.mode} · ${latest.items.length} ${latest.items.length === 1 ? 'item' : 'items'} · ${rupee(latest.total)} (${latest.time}). For updates call +91 88082 44816.`);
-      return;
-    }
-  } catch {}
+  const orders = window.KRStore ? window.KRStore.getLocalOrders() : [];
+  if (orders.length) {
+    const latest = orders[0];
+    info(`Latest Order · ${latest.id}`, `${latest.mode} · ${(latest.items || []).length} ${(latest.items || []).length === 1 ? 'item' : 'items'} · ${rupee(latest.total)} (${latest.time}). For updates call +91 88082 44816.`);
+    return;
+  }
   info('Call The Kitchen Retreat', 'No order placed yet. Place an order from the menu or call +91 88082 44816, +91 91406 47633 or +91 78498 92371.');
 };
 $('my-table-btn').onclick = openTableDrawer;

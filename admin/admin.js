@@ -1,6 +1,23 @@
-const STORAGE_KEY = 'kr_orders_v1';
 const $ = i => document.getElementById(i);
 const rupee = v => '₹' + Number(v || 0).toLocaleString('en-IN');
+
+const SETUP_SQL = `create table if not exists public.kr_orders (
+  id text primary key,
+  mode text not null default 'Dine-in',
+  customer text not null default 'Walk-in Guest',
+  phone text default '',
+  time text default '',
+  items jsonb not null default '[]'::jsonb,
+  subtotal integer not null default 0,
+  discount integer not null default 0,
+  gst integer not null default 0,
+  total integer not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.kr_orders enable row level security;
+create policy "Allow public insert orders" on public.kr_orders for insert to anon with check (true);
+create policy "Allow public read orders" on public.kr_orders for select to anon using (true);
+create policy "Allow public delete orders" on public.kr_orders for delete to anon using (true);`;
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -8,35 +25,43 @@ function esc(s) {
   }[c]));
 }
 
-function getOrders() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+async function removeOrder(id) {
+  await window.KRStore.deleteOrder(id);
+  render();
+}
+
+async function clearAll() {
+  await window.KRStore.clearOrders();
+  render();
+}
+
+function copySql() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(SETUP_SQL);
+    const btn = $('adm-copy-sql');
+    if (btn) btn.textContent = 'Copied ✓';
   }
 }
 
-function saveOrders(orders) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-}
-
-function removeOrder(id) {
-  const next = getOrders().filter(o => o.id !== id);
-  saveOrders(next);
-  render();
-}
-
-function clearAll() {
-  saveOrders([]);
-  render();
-}
-
-function render() {
-  const orders = getOrders();
+async function render() {
+  const { orders, source, needsTable } = await window.KRStore.fetchOrders();
+  $('adm-source').textContent = source === 'supabase' ? 'Supabase Live' : 'Local Mode';
+  $('adm-source').classList.toggle('live', source === 'supabase');
   $('adm-count').textContent = `${orders.length} ${orders.length === 1 ? 'order' : 'orders'}`;
   $('adm-clear').style.display = orders.length ? '' : 'none';
+
+  const setupBox = $('adm-setup');
+  if (needsTable) {
+    setupBox.hidden = false;
+    setupBox.innerHTML = `
+      <b>One-time Supabase setup needed:</b> Run <code>supabase/schema.sql</code> in Supabase Dashboard → SQL Editor so orders sync across all phones &amp; devices.
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="y" id="adm-copy-sql" onclick="copySql()">Copy SQL</button>
+      </div>`;
+  } else {
+    setupBox.hidden = true;
+    setupBox.innerHTML = '';
+  }
 
   if (!orders.length) {
     $('adm-list').innerHTML = `
@@ -73,10 +98,11 @@ function render() {
 
 $('adm-clear').onclick = clearAll;
 window.addEventListener('storage', e => {
-  if (e.key === STORAGE_KEY) render();
+  if (e.key === 'kr_orders_v1') render();
 });
 if ('BroadcastChannel' in window) {
   const ch = new BroadcastChannel('kr_orders');
   ch.onmessage = render;
 }
 render();
+setInterval(render, 5000);
