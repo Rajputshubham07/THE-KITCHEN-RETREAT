@@ -6,6 +6,8 @@
     { "source": "/qr", "destination": "/qrcode/index.html" },
     { "source": "/qr-code", "destination": "/qrcode/index.html" },
     { "source": "/qrcode", "destination": "/qrcode/index.html" },
+    { "source": "/hotel", "destination": "/hotel/index.html" },
+    { "source": "/banquet", "destination": "/banquet/index.html" },
     { "source": "/order", "destination": "/order/index.html" }
   ],
   "headers": [

@@ -778,34 +778,6 @@ $('jf').onsubmit = e => {
   info('Thank you!', 'For instant table, banquet or takeaway offers, contact +91 88082 44816.');
 };
 
-document.querySelectorAll('form[data-web3form]').forEach(form => {
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = form.querySelector('[role="status"], #cf-msg');
-    const btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    if (msg) msg.textContent = 'Sending...';
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        if (msg) msg.textContent = 'Thank you! Your query has been sent.';
-        form.reset();
-      } else {
-        if (msg) msg.textContent = data.message || 'Could not send query. Please try again.';
-      }
-    } catch {
-      if (msg) msg.textContent = 'Network error. Please try again or call +91 88082 44816.';
-    } finally {
-      btn.disabled = false;
-    }
-  });
-});
-
 S(0);
 O(0);
 draw();
@@ -823,6 +795,7 @@ const nv = document.querySelector('nav'), LK = [...nv.querySelectorAll('a:not(.l
 function spy() {
   let curHash = '#home', bestTop = -Infinity;
   LK.forEach(a => {
+    if (!a.hash) return;
     let e = document.querySelector(a.hash);
     if (!e) return;
     let top = e.getBoundingClientRect().top;
@@ -831,7 +804,7 @@ function spy() {
       curHash = a.hash;
     }
   });
-  LK.forEach(a => a.classList.toggle('on', a.hash === curHash));
+  LK.forEach(a => { if (a.hash) a.classList.toggle('on', a.hash === curHash); });
   nv.classList.toggle('lt', $('home').getBoundingClientRect().bottom < 0);
 }
 addEventListener('scroll', spy);
