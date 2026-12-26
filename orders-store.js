@@ -59,7 +59,7 @@
         }
       }
       const err = await res.json().catch(() => ({}));
-      const needsTable = err.code === 'PGRST205' || /kr_orders/i.test(err.message || '');
+      const needsTable = err.code === 'PGRST205' || err.code === '42501' || /kr_orders/i.test(err.message || '');
       return { orders: getLocalOrders(), source: 'local', needsTable };
     } catch {
       return { orders: getLocalOrders(), source: 'local', needsTable: false };

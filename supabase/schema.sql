@@ -1,4 +1,4 @@
--- Run this once in Supabase Dashboard -> SQL Editor -> New query -> Run
+-- Run this in Supabase Dashboard -> SQL Editor -> New query -> Run
 create table if not exists public.kr_orders (
   id text primary key,
   mode text not null default 'Dine-in',
@@ -13,12 +13,15 @@ create table if not exists public.kr_orders (
   created_at timestamptz not null default now()
 );
 
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.kr_orders to anon, authenticated, service_role;
+
 alter table public.kr_orders enable row level security;
 
 drop policy if exists "Allow public insert orders" on public.kr_orders;
 drop policy if exists "Allow public read orders" on public.kr_orders;
 drop policy if exists "Allow public delete orders" on public.kr_orders;
 
-create policy "Allow public insert orders" on public.kr_orders for insert to anon with check (true);
-create policy "Allow public read orders" on public.kr_orders for select to anon using (true);
-create policy "Allow public delete orders" on public.kr_orders for delete to anon using (true);
+create policy "Allow public insert orders" on public.kr_orders for insert to anon, authenticated with check (true);
+create policy "Allow public read orders" on public.kr_orders for select to anon, authenticated using (true);
+create policy "Allow public delete orders" on public.kr_orders for delete to anon, authenticated using (true);

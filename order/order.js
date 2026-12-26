@@ -3,23 +3,15 @@ const AUTH_KEY = 'kr_order_auth';
 const PASS_HASH = '6d518f9b9e46de11a1c142c17d31966e2cda8caf994e7ba100980767ffdd6f89';
 const rupee = v => '₹' + Number(v || 0).toLocaleString('en-IN');
 
-const SETUP_SQL = `create table if not exists public.kr_orders (
-  id text primary key,
-  mode text not null default 'Dine-in',
-  customer text not null default 'Walk-in Guest',
-  phone text default '',
-  time text default '',
-  items jsonb not null default '[]'::jsonb,
-  subtotal integer not null default 0,
-  discount integer not null default 0,
-  gst integer not null default 0,
-  total integer not null default 0,
-  created_at timestamptz not null default now()
-);
+const SETUP_SQL = `grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on public.kr_orders to anon, authenticated, service_role;
 alter table public.kr_orders enable row level security;
-create policy "Allow public insert orders" on public.kr_orders for insert to anon with check (true);
-create policy "Allow public read orders" on public.kr_orders for select to anon using (true);
-create policy "Allow public delete orders" on public.kr_orders for delete to anon using (true);`;
+drop policy if exists "Allow public insert orders" on public.kr_orders;
+drop policy if exists "Allow public read orders" on public.kr_orders;
+drop policy if exists "Allow public delete orders" on public.kr_orders;
+create policy "Allow public insert orders" on public.kr_orders for insert to anon, authenticated with check (true);
+create policy "Allow public read orders" on public.kr_orders for select to anon, authenticated using (true);
+create policy "Allow public delete orders" on public.kr_orders for delete to anon, authenticated using (true);`;
 
 let pollTimer = null;
 
@@ -98,9 +90,10 @@ async function render() {
   if (needsTable) {
     setupBox.hidden = false;
     setupBox.innerHTML = `
-      <b>One-time Supabase setup needed:</b> Run <code>supabase/schema.sql</code> in Supabase Dashboard → SQL Editor so orders sync across all phones &amp; devices.
+      <b>Supabase permissions needed:</b> Your <code>kr_orders</code> table exists, but needs <code>GRANT</code> permissions for <code>anon</code>. Click <b>Copy SQL</b>, open Supabase SQL Editor, paste &amp; click <b>Run</b>.
       <div class="row" style="margin-top:8px">
         <button type="button" class="y" id="adm-copy-sql" onclick="copySql()">Copy SQL</button>
+        <a href="https://supabase.com/dashboard/project/oojhzefijpjwkeysxxli/sql/new" target="_blank" rel="noopener" style="text-decoration:none;padding:8px 14px;border-radius:30px;background:#1c0c11;color:#fff;font-size:12px;font-weight:600">Open SQL Editor →</a>
       </div>`;
   } else {
     setupBox.hidden = true;
