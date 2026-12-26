@@ -810,9 +810,9 @@ O(0);
 draw();
 $('pl').insertAdjacentHTML('beforeend', `
   <div class="pl-brand" aria-hidden="true">
-    <div class="pl-crest"></div>
     <small>WELCOME TO</small>
     <strong class="a">THE KITCHEN<br>RETREAT</strong>
+    <i></i>
     <span>HOTEL · RESTAURANT · BANQUET</span>
   </div>
   <button type="button" onclick="$('q').focus()">+ ADD MORE</button>

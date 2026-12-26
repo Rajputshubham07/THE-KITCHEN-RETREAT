@@ -440,16 +440,16 @@ nav a.on{background:var(--y);color:#2a000d}
 
 .tbl{display:grid;grid-template-columns:minmax(240px,32%) minmax(320px,1fr) minmax(250px,24%);column-gap:2%;padding:40px 24px 60px;align-items:start;scroll-margin-top:60px;max-width:1600px;margin:auto}
 
-.pl{position:sticky;top:110px;margin-top:160px;width:542px;height:542px;margin-left:-24px;border-radius:50%;overflow:hidden;background:radial-gradient(#f3e0df,#e8d3d2);border:18px solid #9a634d;box-shadow:inset 0 0 0 4px #754536,inset 0 0 0 22px #fff3,0 30px 50px #0002;zoom:var(--z,clamp(.54,calc(100vw / 1520),1))}
+.pl{position:sticky;top:110px;margin-top:160px;width:542px;height:542px;margin-left:-24px;border-radius:50%;overflow:hidden;background:radial-gradient(#f3e0df,#e8d3d2);border:18px solid #9a634d;box-shadow:inset 0 0 0 4px #754536,inset 0 0 0 22px #fff3,0 30px 50px #0002;zoom:var(--z,clamp(.48,calc(100vw / 1760),1))}
 .pl::before{content:"";position:absolute;inset:-16px;background:url(images/restaurant-dining.jpg) center/cover;filter:blur(12px) saturate(1.15);opacity:.28;pointer-events:none}
 .pl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(250,246,242,.48),rgba(232,210,208,.76));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
 
-.pl-brand{position:absolute;inset:56px;z-index:1;border-radius:50%;border:2px dashed rgba(150,36,63,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;transition:opacity .45s,filter .45s}
-.pl-crest{width:112px;height:112px;border-radius:50%;background:url(images/kitchen-retreat-logo.jpg) center/cover;border:3px solid rgba(251,209,31,.72);opacity:.78;filter:blur(.7px);box-shadow:0 10px 26px rgba(109,0,38,.16);margin-bottom:14px}
-.pl-brand small{font:700 10px Poppins,sans-serif;letter-spacing:3.5px;color:rgba(150,36,63,.62);text-transform:uppercase;margin-bottom:4px;filter:blur(.3px)}
-.pl-brand strong{font-size:38px;line-height:.96;color:rgba(150,36,63,.64);letter-spacing:1px;filter:blur(.5px);text-shadow:0 2px 16px rgba(255,255,255,.8)}
-.pl-brand span{margin-top:8px;font:600 9.5px Poppins,sans-serif;letter-spacing:2.5px;color:rgba(36,21,26,.52);text-transform:uppercase;filter:blur(.3px)}
-.pl:has(img) .pl-brand{opacity:.2;filter:blur(4px)}
+.pl-brand{position:absolute;inset:52px;z-index:1;border-radius:50%;border:2px dashed rgba(150,36,63,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;padding-bottom:58px;pointer-events:none;transition:opacity .45s,filter .45s}
+.pl-brand small{font:700 11px Poppins,sans-serif;letter-spacing:4px;color:rgba(150,36,63,.6);text-transform:uppercase;margin-bottom:10px;filter:blur(.35px)}
+.pl-brand strong{font-size:56px;line-height:.94;color:rgba(150,36,63,.66);letter-spacing:1.5px;filter:blur(.55px);text-shadow:0 4px 20px rgba(255,255,255,.86)}
+.pl-brand i{display:block;width:96px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(233,172,0,.75),transparent);margin:14px 0 10px;filter:blur(.3px)}
+.pl-brand span{font:600 10px Poppins,sans-serif;letter-spacing:3px;color:rgba(36,21,26,.54);text-transform:uppercase;filter:blur(.3px)}
+.pl:has(img) .pl-brand{opacity:.18;filter:blur(4px)}
 
 .pl img{position:absolute;z-index:2;width:172px;height:172px;border-radius:50%;object-fit:cover;border:16px solid #fff;box-shadow:0 14px 24px #0003;animation:drop .6s cubic-bezier(.2,1.5,.5,1)}
 @keyframes drop{from{transform:scale(0) rotate(-90deg)}
