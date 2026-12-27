@@ -21,7 +21,7 @@ const ADDONS = [
   ['Ice Cream Scoop Add-on', 35],
 ];
 
-let h = 0, cart = {}, cat = 0, ch = 0, o = 0, disc = 0, orderMode = 'Dine-in', promoCode = '', promoMsg = '';
+let h = 0, cart = {}, cat = 0, ch = 0, disc = 0, orderMode = 'Dine-in', promoCode = '', promoMsg = '';
 const PROMOS = {
   THALI20: [20, 60, 200],
   WOK20: [20, 80, 249],
@@ -38,7 +38,8 @@ function S(i) {
   let item = M[mIdx];
   let priceLabel = item.pFull ? `Half ${rupee(item.p)} · Full ${rupee(item.pFull)}` : rupee(item.p);
   $('info').innerHTML = `
-    <small>🌿 The Kitchen Retreat · Hotel · Restaurant · Banquet<br><br><span style="color:var(--y)">0${k + 1}</span> / 06 ——— ${label}</small>
+    <div class="hero-brand-line"><img src="${I.pureVeg}" alt="100% Pure Veg" width="96" height="24" class="hero-veg"><small>The Kitchen Retreat · Hotel · Restaurant · Banquet</small></div>
+    <small><span style="color:var(--y)">0${k + 1}</span> / 06 ——— ${label}</small>
     <h1>${a}<span>${b}</span></h1>
     <p>${d}</p>
     <i>${f}</i>
@@ -472,7 +473,7 @@ $('banquet-info-btn').onclick = () => info('Banquet & Birthday Celebrations', 'C
 
 // Flip-style Menu Book (Front Cover, 13 Menu Chapters with Full-Plate Prices Only, Chef's Tasting, Back Cover)
 let shut = 1, busy = 0, bookIdx = -1;
-const front = `<div class="front-cov"><div class="front-top">${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><div class="cov-sub">The Menu</div><button type="button" class="cov-pill">TAP TO OPEN</button><div class="cov-est">EST. 2026 · LUCKNOW</div></div></div>`;
+const front = `<div class="front-cov"><div class="front-top">${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><div class="cov-sub">The Menu</div><img src="${I.pureVeg}" alt="100% Pure Veg" width="96" height="24" class="cov-veg"><button type="button" class="cov-pill">TAP TO OPEN</button><div class="cov-est">EST. 2026 · LUCKNOW</div></div><div class="front-bot"><img src="${I.bookBottom}" alt="The Kitchen Retreat — Stay · Dine · Celebrate" width="1200" height="527"></div></div>`;
 const backCov = `<div class="back-cov"><div class="ty">Thank you</div>${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><button type="button" class="cov-pill" onclick="event.stopPropagation();location.hash='menu'">OPEN MY TABLE</button></div>`;
 
 const cov = c => {
@@ -577,42 +578,6 @@ $('bk').onclick = e => {
 $('bk').className = 'book shut';
 sides('', front);
 tabs();
-
-// Deals / Offers
-const O_ = [
-  ["Chef's Special", 'Royal', 'Delux Thali', 'Complete feast: Paneer, Dry Subzi, Dal, 4 Tawa Roti, Rice, Salad, Papad, Raita & Sweet at ₹250.', 'THALI20', [20, 60, 200], I.deluxThali, '₹50 OFF'],
-  ['Wok & Roll', 'Chinese', 'Combo Night', '20% off (up to ₹80) on orders above ₹249 across Chowmein, Chilli Paneer & Momos.', 'WOK20', [20, 80, 249], I.vegChowmein, '20%'],
-  ['Oven Fresh', 'Pizza &', 'Burger Treat', '₹40 off on Burgers, Sandwiches & Pizzas above ₹220.', 'BITE40', [0, 40, 220], I.margheritaPizza, '₹40'],
-  ['Chilled Hour', 'Shakes &', 'Cold Coffee', '₹30 off when your table reaches ₹199 on Shakes, Lassi & Cold Coffee.', 'CHILL30', [0, 30, 199], I.coldCoffee, '₹30'],
-];
-let ot;
-function show() {
-  let x = O_[o];
-  $('cnt').textContent = `0${o + 1} / 04`;
-  $('off').innerHTML = `
-    <div>
-      <i style="font:700 30px Caveat">${x[0]}</i>
-      <h3 style="font-size:52px">${x[1]}</h3>
-      <h3 style="font-size:26px;color:var(--y)">${x[2]}</h3>
-      <p>${x[3]}</p>
-      <div class="row">
-        <button type="button" onclick="applyPromoCode('${x[4]}');this.textContent='Applied ✓'">${x[4]} · tap to apply</button>
-        <button type="button" class="y" onclick="location.hash='menu'">Order now →</button>
-      </div>
-    </div>
-    <div style="text-align:center"><img alt="${x[1]} ${x[2]}" src="${x[6]}" width="220" height="220" loading="lazy"><br><b class="a" style="font-size:30px">${x[7]} off</b></div>`;
-}
-function O(d) {
-  clearTimeout(ot);
-  o = (o + d + 4) % 4;
-  if (d) {
-    $('off').insertAdjacentHTML('beforeend', '<div class="wipe"><i></i><i></i><i></i></div>');
-    setTimeout(show, 430);
-  } else show();
-  ot = setTimeout(() => O(1), 6000);
-}
-$('offer-prev').onclick = () => O(-1);
-$('offer-next').onclick = () => O(1);
 
 // Quick scroll strip — curated highlight dishes across all categories
 const quickIds = [
@@ -781,7 +746,6 @@ $('jf').onsubmit = e => {
 };
 
 S(0);
-O(0);
 draw();
 $('pl').insertAdjacentHTML('beforeend', `
   <div class="pl-brand" aria-hidden="true">

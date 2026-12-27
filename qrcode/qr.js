@@ -3,7 +3,7 @@ const $ = i => document.getElementById(i);
 // Standalone QR Menu Book: starts on Front Cover, click book or chapters to flip and view Half & Full prices (NO cart)
 let shut = 1, busy = 0, bookIdx = -1, ch = 0;
 
-const front = `<div class="front-cov"><div class="front-top">${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><div class="cov-sub">The Menu</div><button type="button" class="cov-pill">TAP TO OPEN</button><div class="cov-est">EST. 2026 · LUCKNOW</div></div></div>`;
+const front = `<div class="front-cov"><div class="front-top">${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><div class="cov-sub">The Menu</div><img src="${I.pureVeg}" alt="100% Pure Veg" width="96" height="24" class="cov-veg"><button type="button" class="cov-pill">TAP TO OPEN</button><div class="cov-est">EST. 2026 · LUCKNOW</div></div><div class="front-bot"><img src="${I.bookBottom}" alt="The Kitchen Retreat — Stay · Dine · Celebrate" width="1200" height="527"></div></div>`;
 const backCov = `<div class="back-cov"><div class="ty">Thank you</div>${BOOK_EMBLEM}<div class="cov-kicker">THE</div><div class="cov-title">KITCHEN RETREAT</div><button type="button" class="cov-pill" onclick="event.stopPropagation();book(0)">OPEN MENU AGAIN</button></div>`;
 
 const cov = c => {

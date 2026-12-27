@@ -91,6 +91,8 @@ const I = {
   counter: asset('images/restaurant-counter.jpg'),
   exterior: asset('images/restaurant-exterior.jpg'),
   logo: asset('images/kitchen-retreat-logo.jpg'),
+  pureVeg: asset('images/pure-veg-logo.svg'),
+  bookBottom: asset('images/book-cover-bottom.jpg'),
   vegMark: asset('images/icons/veg-mark.svg'),
   allIcon: asset('images/icons/combos-thalis.svg'),
 };
