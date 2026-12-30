@@ -25,3 +25,15 @@ document.querySelectorAll('form[data-web3form]').forEach(form => {
     }
   });
 });
+
+document.querySelectorAll('video').forEach(v => {
+  v.muted = true;
+  v.defaultMuted = true;
+  v.volume = 0;
+  v.addEventListener('volumechange', () => {
+    if (!v.muted || v.volume) {
+      v.muted = true;
+      v.volume = 0;
+    }
+  });
+});
