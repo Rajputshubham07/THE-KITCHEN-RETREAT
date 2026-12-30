@@ -32,57 +32,11 @@
       <div class="venue-head">
         <p class="book-eyebrow">— STAY IN COMFORT · JANKIPURAM, LUCKNOW</p>
         <h1 id="hotel-heading" class="venue-title">The Hotel <b>Stay</b></h1>
-        <p>Submit a quick room &amp; stay query below and explore our real hotel photos, silent walkthrough videos, and map location.</p>
-      </div>
-      <div class="hq-card">
-        <div class="hq-copy">
-          <b style="color:var(--y);letter-spacing:3px;font-size:11px">— ROOM &amp; STAY INQUIRY</b>
-          <h2 id="hotel-query-heading">Hotel Stay <b>Query</b></h2>
-          <p>Need room availability, check-in timings, or family stay details? Send your query directly to our front desk.</p>
-          <span class="hq-note">Query Form Only · Instant Callback</span>
-        </div>
-        <form class="hq-form" id="hotel-form" data-web3form action="https://api.web3forms.com/submit" method="POST" aria-labelledby="hotel-query-heading">
-          <input type="hidden" name="access_key" value="fdd062b8-ef88-49fb-bc76-2176cacf9c62">
-          <input type="hidden" name="subject" value="Hotel Stay Query — The Kitchen Retreat">
-          <input type="hidden" name="inquiry_type" value="Hotel Query">
-          <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" class="visually-hidden">
-          <div class="hq-grid">
-            <div class="hq-field">
-              <label for="hotel-name">Your Name</label>
-              <input id="hotel-name" type="text" name="name" placeholder="Full name" autocomplete="name" required>
-            </div>
-            <div class="hq-field">
-              <label for="hotel-phone">Mobile Number</label>
-              <input id="hotel-phone" type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required>
-            </div>
-          </div>
-          <div class="hq-field">
-            <label for="hotel-email">Email Address</label>
-            <input id="hotel-email" type="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
-          </div>
-          <div class="hq-field">
-            <label for="hotel-message">Your Hotel Query</label>
-            <textarea id="hotel-message" name="message" rows="3" placeholder="Share preferred check-in dates, number of rooms or guests, and any questions..." required></textarea>
-          </div>
-          <div class="row" style="justify-content:space-between;margin-top:4px">
-            <span class="hq-status" id="hotel-msg" role="status" aria-live="polite"></span>
-            <button type="submit" class="y">Send Hotel Query →</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section id="hotel-gallery" class="venue-sec venue-sec-alt" aria-labelledby="hotel-gallery-heading">
-    <div class="venue-wrap">
-      <div class="venue-head">
-        <p class="book-eyebrow">— REAL PROPERTY GALLERY · HOTEL IMG</p>
-        <h2 id="hotel-gallery-heading" class="venue-title">Inside Our <b>Hotel</b></h2>
         <p>Browse real photos and silent walkthrough videos of our entrance gate, AC guest rooms, lift access, staircase, and floor corridors.</p>
       </div>
       <div class="real-grid">
         <figure class="real-card">
-          <img src="/hotel/Hotel%20img/7ad22b91-57c5-4136-b2ac-853c8e7396de.JPG" alt="Hotel main entrance gate, building exterior and front lawn courtyard" width="1600" height="1200" loading="lazy" decoding="async">
+          <img src="/hotel/Hotel%20img/7ad22b91-57c5-4136-b2ac-853c8e7396de.JPG" alt="Hotel main entrance gate, building exterior and front lawn courtyard" width="1600" height="1200" decoding="async">
           <figcaption><strong>Main Gate &amp; Courtyard</strong><span class="venue-tag">Exterior</span></figcaption>
         </figure>
         <figure class="real-card">
@@ -107,7 +61,7 @@
         </figure>
       </div>
 
-      <h3 class="tour-title">Property Walkthrough <b>Videos</b></h3>
+      <h2 class="tour-title">Property Walkthrough <b>Videos</b></h2>
       <div class="tour-grid">
         <figure class="tour-card">
           <video controls muted loop playsinline preload="metadata" poster="/hotel/Hotel%20img/7ad22b91-57c5-4136-b2ac-853c8e7396de.JPG">
@@ -149,7 +103,7 @@
     </div>
   </section>
 
-  <section id="hotel-location" class="venue-sec" aria-labelledby="hotel-map-heading">
+  <section id="hotel-location" class="venue-sec venue-sec-alt" aria-labelledby="hotel-map-heading">
     <div class="venue-wrap">
       <div class="map-card">
         <div class="map-copy">
@@ -162,6 +116,47 @@
         <div class="map-frame">
           <iframe title="The Kitchen Retreat Hotel Location — Laxman Mandapam, near Icon Hospital, Pocket B, Sector F, Jankipuram, Lucknow, Uttar Pradesh 226021" src="https://maps.google.com/maps?q=Laxman%20Mandapam%2C%20near%20Icon%20Hospital%2C%20Pocket%20B%2C%20Sector%20F%2C%20Jankipuram%2C%20Lucknow%2C%20Uttar%20Pradesh%20226021&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hotel-query" class="venue-sec" aria-labelledby="hotel-query-heading">
+    <div class="venue-wrap">
+      <div class="hq-card">
+        <div class="hq-copy">
+          <b style="color:var(--y);letter-spacing:3px;font-size:11px">— ROOM &amp; STAY INQUIRY</b>
+          <h2 id="hotel-query-heading">Hotel Stay <b>Query</b></h2>
+          <p>Need room availability, check-in timings, or family stay details? Send your query directly to our front desk.</p>
+          <span class="hq-note">Query Form Only · Instant Callback</span>
+        </div>
+        <form class="hq-form" id="hotel-form" data-web3form action="https://api.web3forms.com/submit" method="POST" aria-labelledby="hotel-query-heading">
+          <input type="hidden" name="access_key" value="fdd062b8-ef88-49fb-bc76-2176cacf9c62">
+          <input type="hidden" name="subject" value="Hotel Stay Query — The Kitchen Retreat">
+          <input type="hidden" name="inquiry_type" value="Hotel Query">
+          <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" class="visually-hidden">
+          <div class="hq-grid">
+            <div class="hq-field">
+              <label for="hotel-name">Your Name</label>
+              <input id="hotel-name" type="text" name="name" placeholder="Full name" autocomplete="name" required>
+            </div>
+            <div class="hq-field">
+              <label for="hotel-phone">Mobile Number</label>
+              <input id="hotel-phone" type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required>
+            </div>
+          </div>
+          <div class="hq-field">
+            <label for="hotel-email">Email Address</label>
+            <input id="hotel-email" type="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+          </div>
+          <div class="hq-field">
+            <label for="hotel-message">Your Hotel Query</label>
+            <textarea id="hotel-message" name="message" rows="3" placeholder="Share preferred check-in dates, number of rooms or guests, and any questions..." required></textarea>
+          </div>
+          <div class="row" style="justify-content:space-between;margin-top:4px">
+            <span class="hq-status" id="hotel-msg" role="status" aria-live="polite"></span>
+            <button type="submit" class="y">Send Hotel Query →</button>
+          </div>
+        </form>
       </div>
     </div>
   </section>
